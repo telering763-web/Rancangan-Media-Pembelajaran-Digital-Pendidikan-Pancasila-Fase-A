@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hak & Kewajiban di Rumah — Pendidikan Pancasila Fase A (Kelas 1)</title>
+  <style>
+    :root{
+      --bg1:#e0f7ff;
+      --bg2:#fff3d6;
+      --card:#ffffffcc;
+      --stroke:#1f3a5f;
+      --primary:#ff5aa5;
+      --primary2:#6c63ff;
+      --good:#2ecc71;
+      --bad:#ff4757;
+      --shadow: 0 14px 40px rgba(0,0,0,.12);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:#123;
+      background: radial-gradient(1000px 500px at 20% 10%, var(--bg2), transparent 60%),
+                  radial-gradient(900px 480px at 80% 30%, var(--bg1), transparent 55%),
+                  linear-gradient(180deg, #f6fbff, #fff);
+      min-height:100vh;
+      display:flex;
+      align-items:stretch;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1100px;
+      margin:0 auto;
+      padding:18px 14px 40px;
+    }
+
+    header{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 4px 20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:52px;height:52px;
+      border-radius:16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      box-shadow: 0 10px 24px rgba(108,99,255,.25);
+      display:grid;place-items:center;
+      border:3px solid rgba(255,255,255,.9);
+    }
+    .logo span{font-size:26px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.15));}
+
+    h1{
+      margin:0;
+      font-size: clamp(18px, 2.7vw, 24px);
+      line-height:1.2;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:2px 0 0;
+      font-size: 12.5px;
+      color:#314155;
+      opacity:.95;
+    }
+
+    .pill{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.7);
+      border:1px solid rgba(31,58,95,.12);
+      box-shadow: 0 10px 20px rgba(0,0,0,.05);
+      font-weight:700;
+    }
+    .pill .dot{
+      width:10px;height:10px;
+      border-radius:50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(255,90,165,.15);
+    }
+
+    .stage{
+      position:relative;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(31,58,95,.14);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .stage::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(800px 260px at 20% 0%, rgba(255,90,165,.25), transparent 55%),
+        radial-gradient(760px 280px at 90% 25%, rgba(108,99,255,.22), transparent 55%);
+      pointer-events:none;
+    }
+
+    .stage-inner{
+      position:relative;
+      padding:18px;
+    }
+
+    .grid{
+      display:grid;
+      gap:16px;
+    }
+
+    .two{
+      grid-template-columns: 1.05fr .95fr;
+      align-items:start;
+    }
+    @media (max-width: 860px){
+      .two{grid-template-columns:1fr}
+      header{flex-direction:column; align-items:flex-start}
+      .pill{align-self:flex-end}
+    }
+
+    .card{
+      background: rgba(255,255,255,.78);
+      border:1px solid rgba(31,58,95,.12);
+      border-radius: 16px;
+      padding:14px;
+    }
+
+    .hero{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+    }
+
+    .hero .bubble{
+      flex:1;
+    }
+
+    .title-kid{
+      font-size: clamp(20px, 3.1vw, 30px);
+      margin:0 0 8px;
+      line-height:1.15;
+      color:#0f2f52;
+      text-shadow: 0 2px 0 rgba(255,255,255,.7);
+    }
+
+    .lead{
+      margin:0;
+      color:#213c60;
+      font-size: 15.5px;
+      line-height:1.5;
+    }
+
+    .imgbox{
+      width:140px;
+      min-width:140px;
+      height:140px;
+      border-radius: 28px;
+      display:grid;place-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.55));
+      border:1px dashed rgba(31,58,95,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .imgbox .spark{
+      position:absolute;
+      width:120px;height:120px;
+      border-radius: 40px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,90,165,.4), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(108,99,255,.35), transparent 55%);
+      filter: blur(2px);
+      opacity:.95;
+      transform: rotate(-10deg);
+    }
+    .imgbox .emoji{font-size:64px; position:relative}
+
+    .btnrow{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+
+    button{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      border-radius: 14px;
+      padding:14px 18px;
+      font-weight:900;
+      letter-spacing:.2px;
+      font-size: 16.5px;
+      color:#fff;
+      background: linear-gradient(135deg, var(--primary), #ff8ccf);
+      box-shadow: 0 16px 28px rgba(255,90,165,.25);
+      transform: translateZ(0);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    button:active{transform: translateY(2px) scale(.99)}
+    button.secondary{
+      background: linear-gradient(135deg, var(--primary2), #8b86ff);
+      box-shadow: 0 16px 28px rgba(108,99,255,.22);
+    }
+    button.ghost{
+      background: rgba(255,255,255,.7);
+      color:#1b3558;
+      border:1px solid rgba(31,58,95,.18);
+      box-shadow: none;
+    }
+
+    .big{
+      padding:16px 22px;
+      font-size: 18px;
+      border-radius: 16px;
+    }
+
+    .shake{animation: shake .25s}
+    @keyframes shake{
+      0%{transform:translateX(0)}
+      40%{transform:translateX(-5px)}
+      80%{transform:translateX(5px)}
+      100%{transform:translateX(0)}
+    }
+
+    .fadeIn{animation: fadeIn .25s ease}
+    @keyframes fadeIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+
+    .hidden{display:none !important;}
+
+    .kpi{
+      display:flex; gap:12px; flex-wrap:wrap;
+    }
+
+    .kpi .mini{
+      flex:1;
+      min-width: 170px;
+      background: rgba(255,255,255,.76);
+      border:1px solid rgba(31,58,95,.12);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .kpi .mini .label{font-size:12px; color:#35506d; font-weight:800}
+    .kpi .mini .value{font-size:22px; margin-top:6px; font-weight:950}
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(31,58,95,.12);
+      background: rgba(255,255,255,.75);
+      font-weight:900;
+      margin: 6px 0;
+    }
+
+    .badge .ic{font-size:18px}
+    .badge.good{color:#1f7a3c}
+    .badge.bad{color:#8b1e2b}
+
+    .row{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+
+    .example-list{
+      display:grid;
+      gap:12px;
+      margin-top:10px;
+    }
+
+    .example{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background: rgba(255,255,255,.75);
+      border:1px solid rgba(31,58,95,.12);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .example .icon{
+      width:44px;height:44px;
+      border-radius: 14px;
+      display:grid;place-items:center;
+      background: rgba(108,99,255,.12);
+      border:1px solid rgba(108,99,255,.22);
+      font-size:22px;
+    }
+    .example.right .icon{background: rgba(255,90,165,.12); border-color: rgba(255,90,165,.25)}
+
+    .example .txt{flex:1}
+    .example .txt .h{font-weight:950; margin:0 0 4px}
+    .example .txt .p{margin:0; color:#27405f; font-size:14px; line-height:1.45}
+
+    .dropzone-wrap{display:grid; gap:12px; grid-template-columns: 1fr 1fr;}
+    @media (max-width: 700px){.dropzone-wrap{grid-template-columns:1fr}}
+
+    .dropbox{
+      min-height: 240px;
+      border-radius: 18px;
+      border:2px dashed rgba(31,58,95,.22);
+      background: rgba(255,255,255,.6);
+      padding:12px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .dropbox.hak{background: linear-gradient(180deg, rgba(46,204,113,.10), rgba(255,255,255,.6))}
+    .dropbox.kewajiban{background: linear-gradient(180deg, rgba(255,90,165,.10), rgba(255,255,255,.6))}
+
+    .dropbox .head{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom:10px;
+    }
+    .dropbox .head .t{
+      display:flex; align-items:center; gap:10px;
+      font-weight:1000; color:#0f2f52;
+    }
+    .dropbox .head .t .tag{
+      width:38px;height:38px; border-radius: 14px;
+      display:grid;place-items:center;
+      background: rgba(255,255,255,.8);
+      border:1px solid rgba(31,58,95,.12);
+      font-size:20px;
+    }
+
+    .dropbox .slot{
+      display:flex; flex-direction:column; gap:10px;
+    }
+
+    .chip{
+      user-select:none;
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(31,58,95,.14);
+      background: rgba(255,255,255,.8);
+      box-shadow: 0 10px 20px rgba(0,0,0,.06);
+      cursor:grab;
+      transform: translateZ(0);
+    }
+    .chip:active{cursor:grabbing}
+    .chip .cic{font-size:22px; width:30px; display:grid; place-items:center}
+    .chip .ct{font-weight:950; line-height:1.2}
+    .chip .cs{font-size:13px; color:#2a4667; font-weight:800; margin-top:3px; line-height:1.35}
+
+    .chip.correct{
+      border-color: rgba(46,204,113,.45);
+      background: rgba(46,204,113,.10);
+    }
+    .chip.wrong{
+      border-color: rgba(255,71,87,.4);
+      background: rgba(255,71,87,.10);
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(31,58,95,.12);
+      margin:14px 0;
+    }
+
+    .quiz{
+      display:grid;
+      gap:14px;
+    }
+
+    .qcard{
+      padding:14px;
+      border-radius: 16px;
+      border:1px solid rgba(31,58,95,.12);
+      background: rgba(255,255,255,.76);
+    }
+    .qtop{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .qnum{
+      width:34px;height:34px; border-radius: 14px;
+      display:grid;place-items:center;
+      background: rgba(108,99,255,.12);
+      border:1px solid rgba(108,99,255,.22);
+      font-weight:1000;
+    }
+    .qtxt{font-weight:1000}
+    .choices{display:grid; gap:10px; margin-top:12px}
+
+    .choice{
+      text-align:left;
+      display:flex; align-items:flex-start; gap:12px;
+      padding:12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(31,58,95,.14);
+      background: rgba(255,255,255,.8);
+      color:#123;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .choice:hover{transform: translateY(-1px)}
+
+    .choice input{margin-top:3px}
+    .choice .letter{font-weight:1000; color:#1b3558; min-width:22px}
+    .choice .label{font-weight:900; line-height:1.25}
+
+    .feedback{
+      margin-top:10px;
+      font-weight:950;
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+
+    .feedback .ficon{font-size:20px}
+
+    .feedback.good{color: var(--good)}
+    .feedback.bad{color: var(--bad)}
+
+    footer{
+      margin-top:14px;
+      color:#35506d;
+      opacity:.95;
+      font-size: 12.5px;
+      text-align:center;
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>🏡</span></div>
+        <div>
+          <h1>Hak & Kewajiban di Rumah</h1>
+          <div class="sub">Pendidikan Pancasila • Fase A (Kelas 1 SD)</div>
+        </div>
+      </div>
+      <div class="pill" title="Mode belajar">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="modeLabel">Belajar interaktif</span>
+      </div>
+    </header>
+
+    <section class="stage" aria-live="polite">
+      <div class="stage-inner">
+
+        <!-- HOME -->
+        <div id="page-home" class="page fadeIn">
+          <div class="grid two">
+            <div class="card hero">
+              <div class="bubble">
+                <h2 class="title-kid">Mari belajar bersama! ✨</h2>
+                <p class="lead">Di sini Ayah dan Ibu mengajarkan apa itu <b>hak</b> dan <b>kewajiban</b> di rumah, lalu kamu akan bermain mengelompokkan contoh dan menjawab kuis.</p>
+                <div class="btnrow">
+                  <button id="btnMulai" class="big" type="button">Mulai Belajar</button>
+                  <button id="btnMateri" class="big secondary" type="button">Lihat Materi</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="imgbox" aria-hidden="true">
+                <div class="spark"></div>
+                <div class="emoji">👧🧸</div>
+              </div>
+              <div class="divider"></div>
+              <div class="kpi">
+                <div class="mini">
+                  <div class="label">Game</div>
+                  <div class="value">Kelompokkan</div>
+                </div>
+                <div class="mini">
+                  <div class="label">Kuis</div>
+                  <div class="value">5 Soal</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MATERI -->
+        <div id="page-materi" class="page hidden fadeIn">
+          <div class="grid two">
+            <div class="card">
+              <div class="badge"><span class="ic">🟢</span> Hak</div>
+              <div class="example-list">
+                <div class="example">
+                  <div class="icon" aria-hidden="true">🎈</div>
+                  <div class="txt">
+                    <p class="h">Pengertian Hak</p>
+                    <p class="p">Hak adalah <b>hal yang boleh kita terima</b> karena itu membuat kita senang dan aman.</p>
+                  </div>
+                </div>
+
+                <div class="example">
+                  <div class="icon" aria-hidden="true">🍽️</div>
+                  <div class="txt">
+                    <p class="h">Contoh Hak di Rumah</p>
+                    <p class="p">Mendapat <b>makan</b> yang sehat, mendapatkan <b>bimbingan</b>, dan bermain dengan aman.</p>
+                  </div>
+                </div>
+
+                <div class="example">
+                  <div class="icon" aria-hidden="true">📚</div>
+                  <div class="txt">
+                    <p class="h">Contoh Lain</p>
+                    <p class="p">Mendapat <b>izin</b> saat pergi bermain, serta mendapatkan <b>kasih sayang</b>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="badge" style="color:#8b1e2b"><span class="ic">🩷</span> Kewajiban</div>
+              <div class="example-list">
+                <div class="example right">
+                  <div class="icon" aria-hidden="true">🧼</div>
+                  <div class="txt">
+                    <p class="h">Pengertian Kewajiban</p>
+                    <p class="p">Kewajiban adalah <b>hal yang harus kita lakukan</b> agar rumah menjadi rapi dan nyaman.</p>
+                  </div>
+                </div>
+
+                <div class="example right">
+                  <div class="icon" aria-hidden="true">🧹</div>
+                  <div class="txt">
+                    <p class="h">Contoh Kewajiban di Rumah</p>
+                    <p class="p">Merapikan mainan setelah bermain, <b>menjaga kebersihan</b>, dan <b>berbicara sopan</b>.</p>
+                  </div>
+                </div>
+
+                <div class="example right">
+                  <div class="icon" aria-hidden="true">🛏️</div>
+                  <div class="txt">
+                    <p class="h">Contoh Lain</p>
+                    <p class="p">Menyimpan sepatu pada tempatnya, membantu tugas kecil, dan menghormati orang tua.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="btnrow">
+            <button id="btnKeGame" class="big" type="button">Lanjut ke Game</button>
+            <button id="btnKeHome" class="big ghost" type="button">Kembali</button>
+          </div>
+        </div>
+
+        <!-- GAME -->
+        <div id="page-game" class="page hidden fadeIn">
+          <div class="grid">
+            <div class="card">
+              <h2 class="title-kid" style="margin:0 0 8px">Game: Seret & Kelompokkan 🧩</h2>
+              <p class="lead" style="margin:0">Tarik contoh ke kotak <b>Hak</b> atau <b>Kewajiban</b>. Setelah selesai, cek hasilnya.</p>
+              <div class="divider"></div>
+
+              <div class="dropzone-wrap">
+                <div class="dropbox hak" data-zone="hak">
+                  <div class="head">
+                    <div class="t"><span class="tag" aria-hidden="true">🟢</span> Hak</div>
+                    <div class="row" style="gap:8px">
+                      <span style="font-weight:1000; color:#1f7a3c">✅</span>
+                    </div>
+                  </div>
+                  <div class="slot" id="slot-hak"></div>
+                </div>
+
+                <div class="dropbox kewajiban" data-zone="kewajiban">
+                  <div class="head">
+                    <div class="t"><span class="tag" aria-hidden="true">🩷</span> Kewajiban</div>
+                    <div class="row" style="gap:8px">
+                      <span style="font-weight:1000; color:#8b1e2b">💖</span>
+                    </div>
+                  </div>
+                  <div class="slot" id="slot-kewajiban"></div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <div class="card" style="background:rgba(255,255,255,.65)">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+                  <div class="row" style="gap:10px">
+                    <span style="font-size:22px">🎯</span>
+                    <div>
+                      <div style="font-weight:1000">Kartu contoh</div>
+                      <div style="font-size:13px; color:#27405f; font-weight:850">Klik atau seret ke kotak</div>
+                    </div>
+                  </div>
+                  <div class="row" style="gap:10px">
+                    <button id="btnPeriksaGame" class="big secondary" type="button">Periksa Hasil</button>
+                    <button id="btnUlangGame" class="big ghost" type="button">Ulang</button>
+                  </div>
+                </div>
+                <div style="height:12px"></div>
+                <div class="choices" id="card-source" aria-label="Daftar kartu contoh" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                  <!-- inserted by JS -->
+                </div>
+              </div>
+
+              <div id="gameFeedback" class="feedback" style="display:none"></div>
+            </div>
+
+            <div class="btnrow">
+              <button id="btnKeKuis" class="big" type="button">Lanjut ke Kuis</button>
+              <button id="btnKeMateri" class="big ghost" type="button">Kembali ke Materi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="page-quiz" class="page hidden fadeIn">
+          <div class="grid">
+            <div class="card">
+              <h2 class="title-kid" style="margin:0 0 8px">Kuis: Pilih Jawaban ⭐</h2>
+              <p class="lead" style="margin:0">Ada 5 soal. Skor akan muncul otomatis setelah selesai.</p>
+
+              <div class="divider"></div>
+              <div class="kpi">
+                <div class="mini">
+                  <div class="label">Skor</div>
+                  <div class="value" id="quizScore">0</div>
+                </div>
+                <div class="mini">
+                  <div class="label">Jawaban benar</div>
+                  <div class="value" id="quizBenar">0</div>
+                </div>
+              </div>
+
+              <div style="height:10px"></div>
+
+              <form id="quizForm" class="quiz">
+                <!-- inserted by JS -->
+              </form>
+
+              <div class="divider"></div>
+              <div class="btnrow">
+                <button id="btnNilaiKuis" class="big secondary" type="button">Nilai Kuis</button>
+                <button id="btnUlangKuis" class="big ghost" type="button">Ulang</button>
+              </div>
+              <div id="quizInlineFeedback" class="feedback" style="display:none"></div>
+            </div>
+          </div>
+          <div class="btnrow" style="margin-top:16px">
+            <button id="btnKeHasil" class="big" type="button" disabled>Lihat Hasil</button>
+            <button id="btnKeGame2" class="big ghost" type="button">Kembali ke Game</button>
+          </div>
+        </div>
+
+        <!-- HASIL -->
+        <div id="page-hasil" class="page hidden fadeIn">
+          <div class="grid two">
+            <div class="card">
+              <h2 class="title-kid" style="margin:0 0 8px">Hasil Belajarmu! 🎉</h2>
+              <p class="lead" style="margin:0">Terima kasih sudah mencoba. Ini nilai dan pesan motivasinya:</p>
+
+              <div class="divider"></div>
+
+              <div class="kpi">
+                <div class="mini">
+                  <div class="label">Nilai</div>
+                  <div class="value" id="finalScore">0</div>
+                </div>
+                <div class="mini">
+                  <div class="label">Kategori</div>
+                  <div class="value" id="finalCategory">—</div>
+                </div>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <div class="card" style="background:rgba(255,255,255,.65)">
+                <div class="badge" id="finalBadge" style="margin:0 0 10px">
+                  <span class="ic" aria-hidden="true">🏅</span>
+                  <span id="finalBadgeText">Mantap!</span>
+                </div>
+                <p class="lead" style="margin:0" id="finalMessage"></p>
+              </div>
+
+              <div class="divider"></div>
+              <div class="btnrow">
+                <button id="btnUlangSemua" class="big" type="button">Belajar Lagi</button>
+                <button id="btnKeHome2" class="big ghost" type="button">Ke Halaman Awal</button>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px">
+              <div class="imgbox" aria-hidden="true" style="height:240px; width:100%; min-width:unset">
+                <div class="spark"></div>
+                <div class="emoji" id="finalEmoji" style="font-size:86px">🌟</div>
+              </div>
+              <div class="card" style="background:rgba(255,255,255,.65)">
+                <div style="font-weight:1000; margin-bottom:8px">Tips cepat</div>
+                <div class="example" style="margin:0">
+                  <div class="icon" aria-hidden="true">💡</div>
+                  <div class="txt">
+                    <p class="h">Ingat ya!</p>
+                    <p class="p">Kalau itu <b>yang boleh diterima</b> → Hak. Kalau itu <b>yang harus dilakukan</b> → Kewajiban.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>⭐ Dibuat ramah anak, responsif, dan interaktif.</footer>
+  </div>
+
+  <script>
+    // ====== SFX: Sound without external files ======
+    // Generates short beeps (works on most browsers without audio files).
+    const audioCtx = (() => {
+      try {
+        return new (window.AudioContext || window.webkitAudioContext)();
+      } catch { return null; }
+    })();
+
+    function playTone({freq=880, dur=0.12, type='sine', gain=0.06}={}){
+      if(!audioCtx) return;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.value = freq;
+      g.gain.value = gain;
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      o.start(now);
+      o.stop(now + dur);
+    }
+
+    function sfxGood(){
+      playTone({freq: 740, dur: 0.09, type:'sine', gain:0.07});
+      setTimeout(()=>playTone({freq: 988, dur: 0.10, type:'triangle', gain:0.06}), 85);
+    }
+    function sfxBad(){
+      playTone({freq: 220, dur: 0.14, type:'sawtooth', gain:0.06});
+      setTimeout(()=>playTone({freq: 160, dur: 0.12, type:'sine', gain:0.05}), 90);
+    }
+
+    // ====== Navigation ======
+    const pages = {
+      home: document.getElementById('page-home'),
+      materi: document.getElementById('page-materi'),
+      game: document.getElementById('page-game'),
+      quiz: document.getElementById('page-quiz'),
+      hasil: document.getElementById('page-hasil'),
+    };
+
+    function showPage(key){
+      Object.values(pages).forEach(p => p.classList.add('hidden'));
+      pages[key].classList.remove('hidden');
+      pages[key].classList.add('fadeIn');
+      document.getElementById('modeLabel').textContent = {
+        home: 'Halaman pembuka',
+        materi: 'Materi',
+        game: 'Game',
+        quiz: 'Kuis',
+        hasil: 'Hasil',
+      }[key];
+    }
+
+    // ====== Data: Materi + Game ======
+    const gameCards = [
+      {id:'g1', zone:'hak', icon:'🍎', title:'Mendapat makan sehat', sub:'Aku boleh menerima makan bergizi dari orang tua.'},
+      {id:'g2', zone:'kewajiban', icon:'🧹', title:'Merapikan mainan', sub:'Setelah bermain, aku merapikan mainanku.'},
+      {id:'g3', zone:'hak', icon:'📚', title:'Belajar dengan tenang', sub:'Aku berhak belajar agar jadi anak pintar.'},
+      {id:'g4', zone:'kewajiban', icon:'🗣️', title:'Berbicara sopan', sub:'Aku wajib berkata sopan pada keluarga.'},
+      {id:'g5', zone:'hak', icon:'🧸', title:'Dibimbing dan diajak bermain', sub:'Aku berhak mendapat kasih sayang dan perhatian.'},
+      {id:'g6', zone:'kewajiban', icon:'🧺', title:'Membantu tugas kecil', sub:'Aku membantu sesuai kemampuan di rumah.'},
+    ];
+
+    const slotHak = document.getElementById('slot-hak');
+    const slotKewajiban = document.getElementById('slot-kewajiban');
+    const cardSource = document.getElementById('card-source');
+    const gameFeedback = document.getElementById('gameFeedback');
+
+    function makeChip(card){
+      const el = document.createElement('div');
+      el.className = 'chip';
+      el.draggable = true;
+      el.dataset.id = card.id;
+      el.dataset.correctZone = card.zone;
+
+      el.innerHTML = `
+        <div class="cic" aria-hidden="true">${card.icon}</div>
+        <div>
+          <div class="ct">${card.title}</div>
+          <div class="cs">${card.sub}</div>
+        </div>
+      `;
+
+      // Drag events
+      el.addEventListener('dragstart', (e)=>{
+        el.classList.add('dragging');
+        e.dataTransfer.setData('text/plain', card.id);
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      el.addEventListener('dragend', ()=>{
+        el.classList.remove('dragging');
+      });
+
+      // Tap-to-move (mobile fallback)
+      el.addEventListener('click', ()=>{
+        // If chip already placed, do nothing.
+        if(el.dataset.placed === '1') return;
+        // Choose closest empty slot based on heuristic order: if any hint not.
+        // We'll open selection by cycling placement on click.
+        // For child friendliness, first click sends to Hak, second click to Kewajiban.
+        el.dataset.clickStage = String((Number(el.dataset.clickStage||0)+1)%2);
+        const toHak = el.dataset.clickStage === '0';
+        const target = toHak ? slotHak : slotKewajiban;
+        target.appendChild(el);
+        el.dataset.placed = '1';
+        updateChipStylePending(el);
+      });
+
+      return el;
+    }
+
+    function updateChipStylePending(chip){
+      chip.classList.remove('correct','wrong');
+    }
+
+    function resetGame(){
+      slotHak.innerHTML = '';
+      slotKewajiban.innerHTML = '';
+      cardSource.innerHTML = '';
+      gameCards.forEach(c => cardSource.appendChild(makeChip(c)));
+      gameFeedback.style.display = 'none';
+      gameFeedback.className = 'feedback';
+      gameFeedback.textContent = '';
+    }
+
+    function getAllChips(){
+      return [...document.querySelectorAll('.chip')];
+    }
+
+    // Dropzones
+    document.querySelectorAll('.dropbox').forEach(zone => {
+      zone.addEventListener('dragover', (e)=>{
+        e.preventDefault();
+        zone.style.borderColor = 'rgba(108,99,255,.55)';
+      });
+      zone.addEventListener('dragleave', ()=>{
+        zone.style.borderColor = 'rgba(31,58,95,.22)';
+      });
+      zone.addEventListener('drop', (e)=>{
+        e.preventDefault();
+        zone.style.borderColor = 'rgba(31,58,95,.22)';
+        const id = e.dataTransfer.getData('text/plain');
+        const chip = document.querySelector(`.chip[data-id="${id}"]`);
+        if(!chip) return;
+        const z = zone.dataset.zone;
+        zone.querySelector('.slot').appendChild(chip);
+        chip.dataset.placed = '1';
+        chip.dataset.droppedZone = z;
+        updateChipStylePending(chip);
+      });
+    });
+
+    document.getElementById('btnPeriksaGame').addEventListener('click', ()=>{
+      let correct = 0;
+      let total = gameCards.length;
+
+      const chips = getAllChips();
+      if(chips.some(ch=>!ch.dataset.placed)){
+        gameFeedback.style.display = 'flex';
+        gameFeedback.className = 'feedback bad';
+        gameFeedback.innerHTML = `<span class="ficon" aria-hidden="true">⚠️</span> Yuk, taruh semua kartu dulu ya!`;
+        sfxBad();
+        return;
+      }
+
+      chips.forEach(chip => {
+        const correctZone = chip.dataset.correctZone;
+        const droppedZone = chip.closest('.dropbox')?.dataset.zone;
+        const ok = correctZone === droppedZone;
+        chip.classList.remove('correct','wrong');
+        chip.classList.add(ok ? 'correct' : 'wrong');
+        if(ok) correct++;
+      });
+
+      const percent = correct/total;
+      if(percent >= 0.8){
+        sfxGood();
+      } else if(percent >= 0.5){
+        sfxBad();
+      } else {
+        sfxBad();
+      }
+
+      gameFeedback.style.display = 'flex';
+      gameFeedback.className = 'feedback ' + (correct===total ? 'good' : (correct>=3 ? 'good' : 'bad'));
+      gameFeedback.innerHTML = `<span class="ficon" aria-hidden="true">${correct===total ? '🏆' : (correct>=3 ? '🌟' : '😕')}</span> Nilai Game: <b>${correct}</b> dari <b>${total}</b> kartu benar.`;
+    });
+
+    document.getElementById('btnUlangGame').addEventListener('click', ()=>{
+      sfxBad();
+      resetGame();
+    });
+
+    // ====== Quiz ======
+    const questions = [
+      {
+        id:'q1',
+        text:'Rani berhak makan makanan sehat. Itu termasuk ...?',
+        choices:[
+          {k:'A', t:'Hak'},
+          {k:'B', t:'Kewajiban'},
+          {k:'C', t:'Bukan apa-apa'},
+        ],
+        correct:'A'
+      },
+      {
+        id:'q2',
+        text:'Setelah bermain, Andi merapikan mainan. Andi sedang menjalankan ...?',
+        choices:[
+          {k:'A', t:'Hak'},
+          {k:'B', t:'Kewajiban'},
+          {k:'C', t:'Hanya bermain'},
+        ],
+        correct:'B'
+      },
+      {
+        id:'q3',
+        text:'Hak artinya ...?',
+        choices:[
+          {k:'A', t:'Hal yang harus dilakukan'},
+          {k:'B', t:'Hal yang boleh diterima'},
+          {k:'C', t:'Hal yang dilarang'},
+        ],
+        correct:'B'
+      },
+      {
+        id:'q4',
+        text:'Saat berbicara dengan keluarga, kita sebaiknya ...?',
+        choices:[
+          {k:'A', t:'Berbicara sopan'},
+          {k:'B', t:'Berteriak terus'},
+          {k:'C', t:'Mengganggu'},
+        ],
+        correct:'A'
+      },
+      {
+        id:'q5',
+        text:'Kalau kita membantu tugas kecil di rumah, itu termasuk ...?',
+        choices:[
+          {k:'A', t:'Kewajiban'},
+          {k:'B', t:'Hak'},
+          {k:'C', t:'Tidak perlu'},
+        ],
+        correct:'A'
+      }
+    ];
+
+    const quizForm = document.getElementById('quizForm');
+    const quizScoreEl = document.getElementById('quizScore');
+    const quizBenarEl = document.getElementById('quizBenar');
+    const inlineFeedback = document.getElementById('quizInlineFeedback');
+    const btnNilaiKuis = document.getElementById('btnNilaiKuis');
+    const btnUlangKuis = document.getElementById('btnUlangKuis');
+    const btnKeHasil = document.getElementById('btnKeHasil');
+
+    function buildQuiz(){
+      quizForm.innerHTML = '';
+      questions.forEach((q, idx)=>{
+        const card = document.createElement('div');
+        card.className = 'qcard';
+        card.innerHTML = `
+          <div class="qtop">
+            <div class="qnum">${idx+1}</div>
+            <div class="qtxt">${q.text}</div>
+          </div>
+          <div class="choices" role="radiogroup" aria-label="Pilihan jawaban">
+            ${q.choices.map(ch=>{
+              return `
+                <label class="choice">
+                  <input type="radio" name="${q.id}" value="${ch.k}" />
+                  <div class="letter">${ch.k}</div>
+                  <div class="label">${ch.t}</div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+        quizForm.appendChild(card);
+      });
+    }
+
+    function getQuizAnswers(){
+      const answers = {};
+      for(const q of questions){
+        const picked = quizForm.querySelector(`input[name="${q.id}"]:checked`);
+        answers[q.id] = picked ? picked.value : null;
+      }
+      return answers;
+    }
+
+    function gradeQuiz(){
+      const answers = getQuizAnswers();
+      if(questions.some(q => answers[q.id] === null)){
+        inlineFeedback.style.display = 'flex';
+        inlineFeedback.className = 'feedback bad';
+        inlineFeedback.innerHTML = `<span class="ficon" aria-hidden="true">⚠️</span> Pilih semua jawaban dulu ya!`;
+        sfxBad();
+        btnKeHasil.disabled = true;
+        return null;
+      }
+
+      let benar = 0;
+      questions.forEach(q=>{
+        if(answers[q.id] === q.correct) benar++;
+      });
+      const score = benar; // 1 poin per soal (maks 5)
+      quizScoreEl.textContent = String(score);
+      quizBenarEl.textContent = String(benar);
+
+      inlineFeedback.style.display = 'flex';
+      const good = score >= 4;
+      const medium = score === 3;
+      inlineFeedback.className = 'feedback ' + (good ? 'good' : (medium ? 'good' : 'bad'));
+      inlineFeedback.innerHTML = `<span class="ficon" aria-hidden="true">${good ? '🏆' : (medium ? '🌟' : '😕')}</span> Kamu benar <b>${benar}</b> dari <b>${questions.length}</b> soal.`;
+      good ? sfxGood() : sfxBad();
+
+      btnKeHasil.disabled = false;
+      return {score, benar};
+    }
+
+    btnNilaiKuis.addEventListener('click', ()=>{
+      const res = gradeQuiz();
+      if(!res) return;
+      // prepare result page
+      renderResult(res.score);
+    });
+
+    btnUlangKuis.addEventListener('click', ()=>{
+      sfxBad();
+      buildQuiz();
+      quizScoreEl.textContent = '0';
+      quizBenarEl.textContent = '0';
+      inlineFeedback.style.display = 'none';
+      btnKeHasil.disabled = true;
+    });
+
+    // ====== Result ======
+    const finalScoreEl = document.getElementById('finalScore');
+    const finalCategoryEl = document.getElementById('finalCategory');
+    const finalMessageEl = document.getElementById('finalMessage');
+    const finalBadgeTextEl = document.getElementById('finalBadgeText');
+    const finalEmojiEl = document.getElementById('finalEmoji');
+
+    function renderResult(score){
+      const total = questions.length;
+      const percent = score/total;
+      finalScoreEl.textContent = `${score}/${total}`;
+
+      if(score === total){
+        finalCategoryEl.textContent = 'Hebat!';
+        finalBadgeTextEl.textContent = 'Jawaban kamu sempurna!';
+        finalEmojiEl.textContent = '🏆🌟';
+        finalMessageEl.textContent = 'Kamu sudah paham perbedaan Hak dan Kewajiban. Terus semangat belajar PPKn!';
+      } else if(score >= 4){
+        finalCategoryEl.textContent = 'Sangat Baik';
+        finalBadgeTextEl.textContent = 'Hampir sempurna!';
+        finalEmojiEl.textContent = '✨';
+        finalMessageEl.textContent = 'Bagus sekali! Tinggal sedikit lagi ya. Hak itu yang boleh diterima, kewajiban itu yang harus dilakukan.';
+      } else if(score >= 3){
+        finalCategoryEl.textContent = 'Bagus';
+        finalBadgeTextEl.textContent = 'Kamu sudah belajar!';
+        finalEmojiEl.textContent = '🌈';
+        finalMessageEl.textContent = 'Mantap! Kamu sudah menjawab beberapa dengan benar. Ayo ulang lagi biar makin jago.';
+      } else {
+        finalCategoryEl.textContent = 'Ayo Latihan';
+        finalBadgeTextEl.textContent = 'Jangan menyerah ya';
+        finalEmojiEl.textContent = '💪';
+        finalMessageEl.textContent = 'Tidak apa-apa kalau belum semua benar. Belajar pelan-pelan ya, lalu coba lagi. Kamu pasti bisa!';
+      }
+
+      // Set category color cue
+      finalBadgeTextEl.parentElement.style.borderColor = 'rgba(31,58,95,.14)';
+      finalBadgeTextEl.parentElement.style.background = 'rgba(255,255,255,.75)';
+
+      // sound for result
+      if(percent >= 0.8) sfxGood(); else sfxBad();
+    }
+
+    document.getElementById('btnKeHasil').addEventListener('click', ()=>{
+      // grade if not graded yet
+      if(btnKeHasil.disabled){
+        sfxBad();
+        inlineFeedback.style.display = 'flex';
+        inlineFeedback.className = 'feedback bad';
+        inlineFeedback.innerHTML = `<span class="ficon" aria-hidden="true">⚠️</span> Klik <b>Nilai Kuis</b> dulu ya!`;
+        return;
+      }
+      showPage('hasil');
+    });
+
+    // ====== Hook up navigation buttons ======
+    document.getElementById('btnMulai').addEventListener('click', ()=>{
+      showPage('materi');
+    });
+    document.getElementById('btnMateri').addEventListener('click', ()=>{
+      showPage('materi');
+    });
+
+    document.getElementById('btnKeGame').addEventListener('click', ()=>{
+      showPage('game');
+    });
+    document.getElementById('btnKeHome').addEventListener('click', ()=>{
+      showPage('home');
+    });
+
+    document.getElementById('btnKeKuis').addEventListener('click', ()=>{
+      showPage('quiz');
+    });
+    document.getElementById('btnKeMateri').addEventListener('click', ()=>{
+      showPage('materi');
+    });
+
+    document.getElementById('btnKeGame2').addEventListener('click', ()=>{
+      showPage('game');
+    });
+
+    document.getElementById('btnUlangSemua').addEventListener('click', ()=>{
+      sfxBad();
+      resetGame();
+      buildQuiz();
+      quizScoreEl.textContent = '0';
+      quizBenarEl.textContent = '0';
+      inlineFeedback.style.display = 'none';
+      btnKeHasil.disabled = true;
+      showPage('home');
+    });
+
+    document.getElementById('btnKeHome2').addEventListener('click', ()=>{
+      showPage('home');
+    });
+
+    // ====== Init ======
+    resetGame();
+    buildQuiz();
+    showPage('home');
+
+    // Resume audio on first interaction (some browsers require gesture)
+    ['click','touchstart','keydown'].forEach(ev=>{
+      window.addEventListener(ev, ()=>{
+        if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      }, {once:true});
+    });
+
+    // Optional: subtle SFX on choosing quiz options
+    quizForm.addEventListener('change', (e)=>{
+      const t = e.target;
+      if(t && t.matches('input[type="radio"]')){
+        playTone({freq: 520, dur: 0.05, type:'triangle', gain:0.03});
+      }
+    });
+  </script>
+</body>
+</html>
+
